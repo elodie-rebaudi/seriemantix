@@ -69,5 +69,7 @@ for show in show_list :
 
 df = pd.DataFrame(my_shows_data)
 
-print("\n MY SHOWS :")
-print(df.to_string(index=False))
+# print("\n MY SHOWS :")
+# print(df.to_string(index=False))
+
+df.to_csv("data/raw/my_shows.csv", index=False, encoding="utf-8")
