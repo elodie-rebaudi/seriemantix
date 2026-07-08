@@ -49,26 +49,65 @@ def get_show_details(show_id) :
         }
     return None
 
+def get_show_overview(show_id) :
+    url = f"https://api.themoviedb.org/3/tv/{show_id}?append_to_response=credits&language=en-US"
+    response = requests.get(url, headers=headers)
+    
+    if response.status_code == 200:
+        details = response.json()
+
+        overview_str = details.get("overview", "")
+        return {
+            "Title": details.get("name"),
+            "ID": show_id,
+            "Overview": overview_str
+        }
+    return None
+        
+
 show_list = [
     "Stranger Things",
     "Once Upon A Time", 
     "Brooklyn Nine Nine",
-    "Merlin"
+    "Merlin",
+    "Supernatural",
+    "Bridgerton",
+    "Our Flag Means Death",
+    "Sherlock",
+    "The Falcon And The Winter Soldier",
+    "Dark",
+    "9-1-1 : Lone Star",
+    "Teen Wolf",
+    "Shadowhunters",
+    "New Girl",
+    "Atypical",
+    "Fleabag",
+    "Hannibal",
+    "Good Omens",
+    "Queen Charlotte",
+    "What We Do In The Shadows"
 ]
 
-my_shows_data = []
+def get_data(kind_of_data='details'):
+    csv_name = []
 
-for show in show_list : 
-    print(f"processing : {show}")
+    for show in show_list : 
+        print(f"processing : {show}")
 
-    show_id = lookfor(show)
+        show_id = lookfor(show)
 
-    if show_id :
-        details = get_show_details(show_id)
-        
-        if details :
-            my_shows_data.append(details)
+        if show_id :
+            if kind_of_data == "overview":
+                details = get_show_overview(show_id)
 
-df = pd.DataFrame(my_shows_data)
+            else : 
+                details = get_show_details(show_id)
+            
+            if details :
+                csv_name.append(details)
 
-df.to_csv("data/raw/my_shows.csv", index=False, encoding="utf-8")
+    df = pd.DataFrame(csv_name)
+
+    return df
+
+get_data('overview').to_csv(f"data/raw/my_shows_overview.csv", index=False, encoding="utf-8")
